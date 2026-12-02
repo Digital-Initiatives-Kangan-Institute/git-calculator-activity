@@ -22,7 +22,11 @@ feature/*         ●     ●     ●     ●                    (one branch per
 
 ---
 
-## The 8 broken buttons
+## The 13 broken buttons
+
+All 13 are in **`operations.py`**. Each one has instructions and examples written above it.
+
+**Buttons 1–8 are on the calculator menu already.** You just fix the function.
 
 | # | Function | What it should do |
 |---|---|---|
@@ -35,7 +39,15 @@ feature/*         ●     ●     ●     ●                    (one branch per
 | 7 | `factorial(n)` | n! (raise `ValueError` if n is negative) |
 | 8 | `random_number(low, high)` | random whole number from low to high, both included |
 
-All 8 are in **`operations.py`**. Each one has instructions and examples written above it.
+**Buttons 9–13 are NOT on the menu yet.** You fix the function **and** add its menu item to `calculator.py`, both in the same pull request. See [Adding a menu item](#adding-a-menu-item-buttons-913).
+
+| # | Function | What it should do | Menu item needed? |
+|---|---|---|---|
+| 9 | `modulo(a, b)` | remainder of a ÷ b (raise `ValueError` if b is 0) | ✏️ Yes, option `9` |
+| 10 | `negate(x)` | flip the sign: 5 → −5 (the +/− button) | ✏️ Yes, option `10` |
+| 11 | `percentage(part, whole)` | what % part is of whole (raise `ValueError` if whole is 0) | ✏️ Yes, option `11` |
+| 12 | `absolute(x)` | distance from zero, **without** using `abs()` | ✏️ Yes, option `12` |
+| 13 | `cube(x)` | x³ | ✏️ Yes, option `13` |
 
 ---
 
@@ -47,12 +59,20 @@ Decide roles **before you touch a keyboard.**
 
 | Person | Role | Functions |
 |---|---|---|
-| A | **Team Lead** (owns the fork) | `add`, `factorial` |
-| B | Developer | `subtract`, `power` |
-| C | Developer | `multiply`, `random_number` |
-| D | Developer | `divide`, `square` |
+| A | **Team Lead** (owns the fork) | `add`, `factorial`, `modulo` ✏️ |
+| B | Developer | `subtract`, `power`, `negate` ✏️ |
+| C | Developer | `multiply`, `random_number`, `percentage` ✏️ |
+| D | Developer | `divide`, `square`, `absolute` ✏️, `cube` ✏️ |
 
-**Team of 3**: same as above but without D. A also takes `divide`, and B also takes `square`.
+**Team of 3**
+
+| Person | Role | Functions |
+|---|---|---|
+| A | **Team Lead** (owns the fork) | `add`, `factorial`, `modulo` ✏️, `divide` |
+| B | Developer | `subtract`, `power`, `negate` ✏️, `square` |
+| C | Developer | `multiply`, `random_number`, `percentage` ✏️, `absolute` ✏️, `cube` ✏️ |
+
+✏️ = you must also add a menu item in `calculator.py`.
 
 Write your names in here before you start:
 
@@ -101,7 +121,7 @@ python check.py
 
 (On Mac you may need `python3` instead of `python`.)
 
-You should see `Score: 0 / 8`. Your job is to get it to 8 / 8.
+You should see `Score: 0 / 13`. Your job is to get it to 13 / 13, with every button on the menu.
 
 ---
 
@@ -138,9 +158,13 @@ Test it:
 python check.py
 ```
 
-Your function should show ✅ WORKING. Also try it for real in `python calculator.py`.
+Your function should show ✅ WORKING.
 
-> Only change **your own function.** Don't touch `test_operations.py` or `check.py`. If a test fails, fix your code, not the test.
+**Buttons 9–13 only:** now add the menu item. Follow [Adding a menu item](#adding-a-menu-item-buttons-913) below.
+
+Then try your button for real in `python calculator.py`.
+
+> Only change **your own function** (and your own menu line). Don't touch `test_operations.py` or `check.py`. If a test fails, fix your code, not the test.
 
 ### Step 4: Commit (COMMIT)
 
@@ -148,6 +172,13 @@ Your function should show ✅ WORKING. Also try it for real in `python calculato
 git status
 git add operations.py
 git commit -m "Fix add() function"
+```
+
+If you also changed `calculator.py` (buttons 9–13), add that file too:
+
+```bash
+git add operations.py calculator.py
+git commit -m "Fix modulo() and add it to the menu"
 ```
 
 Write a short message that says *what* you did.
@@ -191,9 +222,27 @@ Your score should go up each time someone's PR is merged. 🎉
 
 ---
 
+### Adding a menu item (buttons 9–13)
+
+The menu lives in the `MENU` list near the top of `calculator.py`. Each line is one button:
+
+```python
+("4", "Divide          a / b", operations.divide, 2, float),
+#  ↑        ↑                          ↑           ↑    ↑
+# number  label on screen          function     inputs type (float or int)
+```
+
+Add **one new line at the end of the list** for your function. Use the menu number from the table above. Work out for yourself how many inputs it needs and which type!
+
+Run `python calculator.py` and check that your button shows up and gives the right answer.
+
+> ⚠️ **Expect merge conflicts here.** Up to 5 people are adding a line to the end of the same list. If your PR says *"This branch has conflicts"*, follow the steps in [Part 5, step 5](#part-5-merge-conflict-challenge-10-min) and **keep both lines**. Then make sure the menu numbers are still in order.
+
+---
+
 ## Part 4: Release, `dev` → `master` (whole team, ~5 min)
 
-When `python check.py` on `dev` shows **8 / 8**:
+When `python check.py` on `dev` shows **13 / 13** *and* buttons 9–13 all appear in `python calculator.py`:
 
 1. On GitHub, open a new pull request with **base: `master`** ← **compare: `dev`** (still inside your team's fork).
 2. The automatic check now runs in **strict mode**: every single function must pass.
@@ -257,7 +306,8 @@ Your teacher will look at your **pull requests, reviews and commit history**, no
 
 ## ✅ Success checklist
 
-- [ ] Every team member has at least **2 merged pull requests**
+- [ ] Every team member has at least **3 merged pull requests**
+- [ ] Buttons 9–13 all appear on the calculator menu and work
 - [ ] Every PR went `feature/*` → `dev`
 - [ ] Every PR was **reviewed and approved by someone other than its author**
 - [ ] No commits were made directly to `dev` or `master`
@@ -280,6 +330,8 @@ Your teacher will look at your **pull requests, reviews and commit history**, no
 | Actions check doesn't run | The Lead must enable workflows in the **Actions** tab (Part 1, step 5) |
 | `git pull` says *"Your local changes would be overwritten"* | Commit or stash your work first: `git stash`, then `git pull`, then `git stash pop` |
 | Which branch am I on? | `git branch` or `git status` |
+| My new button doesn't show in the calculator | You fixed the function but haven't added its line to `MENU` in `calculator.py` |
+| `AttributeError: module 'operations' has no attribute ...` | Typo in the function name in your menu line |
 
 ### Command cheat sheet
 

@@ -124,5 +124,68 @@ class TestRandomNumber(unittest.TestCase):
         self.assertEqual(ops.random_number(5, 5), 5)
 
 
+class TestModulo(unittest.TestCase):
+    def test_remainder(self):
+        self.assertEqual(ops.modulo(10, 3), 1)
+        self.assertEqual(ops.modulo(17, 5), 2)
+
+    def test_no_remainder(self):
+        self.assertEqual(ops.modulo(9, 3), 0)
+
+    def test_modulo_by_zero_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            ops.modulo(5, 0)
+
+
+class TestNegate(unittest.TestCase):
+    def test_positive_becomes_negative(self):
+        self.assertEqual(ops.negate(5), -5)
+
+    def test_negative_becomes_positive(self):
+        self.assertEqual(ops.negate(-3), 3)
+
+    def test_zero(self):
+        self.assertEqual(ops.negate(0), 0)
+
+
+class TestPercentage(unittest.TestCase):
+    def test_basic(self):
+        self.assertAlmostEqual(ops.percentage(25, 200), 12.5)
+        self.assertAlmostEqual(ops.percentage(1, 4), 25)
+
+    def test_whole(self):
+        self.assertAlmostEqual(ops.percentage(50, 50), 100)
+
+    def test_whole_of_zero_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            ops.percentage(5, 0)
+
+
+class TestAbsolute(unittest.TestCase):
+    def test_negative(self):
+        self.assertEqual(ops.absolute(-7), 7)
+        self.assertAlmostEqual(ops.absolute(-2.5), 2.5)
+
+    def test_positive_unchanged(self):
+        self.assertEqual(ops.absolute(7), 7)
+
+    def test_zero(self):
+        self.assertEqual(ops.absolute(0), 0)
+
+
+class TestCube(unittest.TestCase):
+    def test_positive(self):
+        self.assertEqual(ops.cube(3), 27)
+
+    def test_negative(self):
+        self.assertEqual(ops.cube(-2), -8)
+
+    def test_zero(self):
+        self.assertEqual(ops.cube(0), 0)
+
+    def test_decimal(self):
+        self.assertAlmostEqual(ops.cube(1.5), 3.375)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

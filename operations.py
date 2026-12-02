@@ -146,3 +146,105 @@ def random_number(low, high):
         random_number(5, 5)   -> 5
     """
     raise NotImplementedError("random_number() is broken - fix me!")
+
+
+# ===========================================================================
+# NEW BUTTONS 9-13
+#
+# These buttons are NOT on the calculator menu yet!
+# As well as writing the function, you must ADD A MENU ITEM for it in
+# calculator.py (see the instructions at the top of the MENU list there).
+# Use the menu number given in each function's description.
+# ===========================================================================
+
+
+# ---------------------------------------------------------------------------
+# 9. MODULO
+# ---------------------------------------------------------------------------
+def modulo(a, b):
+    """
+    Return the remainder when a is divided by b.
+
+    If b is 0:  raise ValueError("Cannot divide by zero")
+
+    Examples:
+        modulo(10, 3) -> 1
+        modulo(9, 3)  -> 0
+        modulo(5, 0)  -> raises ValueError
+
+    ⚠ MENU: you must also add this to the menu in calculator.py as option "9".
+    """
+    raise NotImplementedError("modulo() is broken - fix me!")
+
+
+# ---------------------------------------------------------------------------
+# 10. NEGATE  (the +/- button)
+# ---------------------------------------------------------------------------
+def negate(x):
+    """
+    Return x with its sign flipped.
+
+    Examples:
+        negate(5)  -> -5
+        negate(-3) -> 3
+        negate(0)  -> 0
+
+    ⚠ MENU: you must also add this to the menu in calculator.py as option "10".
+    """
+    raise NotImplementedError("negate() is broken - fix me!")
+
+
+# ---------------------------------------------------------------------------
+# 11. PERCENTAGE
+# ---------------------------------------------------------------------------
+def percentage(part, whole):
+    """
+    Return what percentage `part` is of `whole`.
+
+    If whole is 0:  raise ValueError("Whole cannot be zero")
+
+    Examples:
+        percentage(25, 200) -> 12.5
+        percentage(1, 4)    -> 25.0
+        percentage(50, 50)  -> 100.0
+
+    ⚠ MENU: you must also add this to the menu in calculator.py as option "11".
+    """
+    raise NotImplementedError("percentage() is broken - fix me!")
+
+
+# ---------------------------------------------------------------------------
+# 12. ABSOLUTE VALUE
+# ---------------------------------------------------------------------------
+def absolute(x):
+    """
+    Return the distance of x from zero (always positive or zero).
+
+    Challenge: use an if statement - don't use Python's abs() function!
+    (Your reviewer will check.)
+
+    Examples:
+        absolute(-7)   -> 7
+        absolute(7)    -> 7
+        absolute(-2.5) -> 2.5
+
+    ⚠ MENU: you must also add this to the menu in calculator.py as option "12".
+    """
+    raise NotImplementedError("absolute() is broken - fix me!")
+
+
+# ---------------------------------------------------------------------------
+# 13. CUBED
+# ---------------------------------------------------------------------------
+def cube(x):
+    """
+    Return x cubed (x * x * x).
+
+    Examples:
+        cube(3)  -> 27
+        cube(-2) -> -8
+        cube(0)  -> 0
+
+    ⚠ MENU: you must also add this to the menu in calculator.py as option "13".
+    """
+    raise NotImplementedError("cube() is broken - fix me!")

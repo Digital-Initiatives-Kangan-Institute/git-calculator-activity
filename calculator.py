@@ -3,12 +3,28 @@ calculator.py - the calculator you run.
 
     python calculator.py
 
-You should NOT need to change this file. All the real work happens in
-operations.py.
+Buttons 1-8 are already on the menu. Buttons 9-13
+are NOT - when you fix one of those functions, you must also add its menu
+item to the MENU list below.
 """
 
 import operations
 
+# ---------------------------------------------------------------------------
+# HOW TO ADD A MENU ITEM
+#
+# Add ONE new line at the end of the MENU list, in this shape:
+#
+#   ("<menu number>", "<label shown on screen>", operations.<function>, <how many inputs: 1 or 2>, <float or int>),
+#
+# Example - if there were a "half" button:
+#   ("99", "Half            x / 2", operations.half, 1, float),
+#
+# Use the menu number written in your function's description in operations.py.
+#
+# Heads up: if a teammate adds their line in the same spot at the same time,
+# you'll get a MERGE CONFLICT. That's normal - keep both lines! (README Part 5)
+# ---------------------------------------------------------------------------
 MENU = [
     # key, label, function, number of inputs, input type
     ("1", "Add             a + b", operations.add, 2, float),

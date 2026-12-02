@@ -8,12 +8,15 @@ check.py - your team's progress scoreboard.
 Exit code is 1 if any function is FAILING (written but wrong).
 "Not started" functions don't count as failures unless you use --strict,
 so a pull request that fixes one function can still get a green tick.
+
+Note: this checks the FUNCTIONS only. It can't check that you've added
+menu items to calculator.py - test those yourself with `python calculator.py`.
 """
 
 import sys
 import unittest
 
-import test_operations
+import test_operations as to
 
 try:  # make the emoji print safely on Windows terminals
     sys.stdout.reconfigure(encoding="utf-8")
@@ -22,15 +25,23 @@ except Exception:
 
 # (name shown on scoreboard, TestCase class)
 CHECKS = [
-    ("add", test_operations.TestAdd),
-    ("subtract", test_operations.TestSubtract),
-    ("multiply", test_operations.TestMultiply),
-    ("divide", test_operations.TestDivide),
-    ("square", test_operations.TestSquare),
-    ("power", test_operations.TestPower),
-    ("factorial", test_operations.TestFactorial),
-    ("random_number", test_operations.TestRandomNumber),
+    ("add", to.TestAdd),
+    ("subtract", to.TestSubtract),
+    ("multiply", to.TestMultiply),
+    ("divide", to.TestDivide),
+    ("square", to.TestSquare),
+    ("power", to.TestPower),
+    ("factorial", to.TestFactorial),
+    ("random_number", to.TestRandomNumber),
+    ("modulo", to.TestModulo),
+    ("negate", to.TestNegate),
+    ("percentage", to.TestPercentage),
+    ("absolute", to.TestAbsolute),
+    ("cube", to.TestCube),
 ]
+
+ICONS = {"PASS": "✅", "FAIL": "❌", "TODO": "⏳"}
+WORDS = {"PASS": "WORKING", "FAIL": "FAILING", "TODO": "NOT STARTED"}
 
 
 def short_reason(traceback_text):
@@ -55,31 +66,33 @@ def run_one(test_class):
     return "FAIL", f"{test._testMethodName}: {short_reason(tb)}"
 
 
+def run_section(checks):
+    counts = {"PASS": 0, "FAIL": 0, "TODO": 0}
+    for name, test_class in checks:
+        status, reason = run_one(test_class)
+        counts[status] += 1
+        print(f"  {ICONS[status]}  {name:<22} {WORDS[status]}")
+        if reason:
+            print(f"        -> {reason}")
+    return counts
+
+
 def main():
     strict = "--strict" in sys.argv
-    icons = {"PASS": "✅", "FAIL": "❌", "TODO": "⏳"}
-    words = {"PASS": "WORKING", "FAIL": "FAILING", "TODO": "NOT STARTED"}
 
     print()
     print("  CALCULATOR PROGRESS")
-    print("  " + "-" * 40)
+    print("  " + "-" * 46)
+    req = run_section(CHECKS)
+    print("  " + "-" * 46)
+    print(f"  Score: {req['PASS']} / {len(CHECKS)} buttons working")
 
-    counts = {"PASS": 0, "FAIL": 0, "TODO": 0}
-    for name, test_class in CHECKS:
-        status, reason = run_one(test_class)
-        counts[status] += 1
-        print(f"  {icons[status]}  {name:<15} {words[status]}")
-        if reason:
-            print(f"        -> {reason}")
-
-    print("  " + "-" * 40)
-    print(f"  Score: {counts['PASS']} / {len(CHECKS)} buttons working")
-
-    if counts["PASS"] == len(CHECKS):
+    if req["PASS"] == len(CHECKS):
         print("\n  🎉  The calculator is FIXED! Great teamwork!  🎉")
+        print("      (Did you add menu items for buttons 9-13 in calculator.py?)")
     print()
 
-    if counts["FAIL"] or (strict and counts["TODO"]):
+    if req["FAIL"] or (strict and req["TODO"]):
         sys.exit(1)
 
 
