@@ -98,17 +98,8 @@ def square(x):
 # 6. POWER OF
 # ---------------------------------------------------------------------------
 def power(base, exponent):
-    """
-    Return base raised to the power of exponent.
 
-    Hint: you can use the ** operator, or try writing it with a loop!
-
-    Examples:
-        power(2, 3)  -> 8
-        power(5, 0)  -> 1
-        power(10, 2) -> 100
-    """
-    raise NotImplementedError("power() is broken - fix me!")
+    return base ** exponent
 
 
 # ---------------------------------------------------------------------------
