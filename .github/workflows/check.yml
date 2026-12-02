@@ -1,0 +1,24 @@
+name: Calculator check
+
+on:
+  push:
+    branches: [master, dev]
+  pull_request:
+    branches: [master, dev]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # PRs into dev: fail only if a function is written but WRONG.
+      - name: Progress check
+        if: github.base_ref != 'master' && github.ref_name != 'master'
+        run: python check.py
+      # PRs into master (the release): every button must work.
+      - name: Release check (all functions must pass)
+        if: github.base_ref == 'master' || github.ref_name == 'master'
+        run: python check.py --strict
