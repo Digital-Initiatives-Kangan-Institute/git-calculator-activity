@@ -28,7 +28,7 @@ def add(a, b):
         add(-1, 1)   -> 0
         add(2.5, 0.5) -> 3.0
     """
-    raise NotImplementedError("add() is broken - fix me!")
+    return a + b
 
 
 # ---------------------------------------------------------------------------
