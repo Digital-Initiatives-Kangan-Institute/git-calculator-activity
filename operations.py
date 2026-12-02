@@ -115,21 +115,15 @@ def power(base, exponent):
 # 7. FACTORIAL
 # ---------------------------------------------------------------------------
 def factorial(n):
-    """
-    Return n! (n factorial) = n * (n-1) * (n-2) * ... * 1
 
-    Rules:
-        factorial(0) is 1
-        If n is negative:  raise ValueError("Factorial of a negative number is undefined")
+    if n < 0:
+        raise ValueError("Cannot calculate factorial of negative numbers")
 
-    Challenge: write it with a loop - don't use math.factorial()!
+    result = 1
+    for number in range(1, n + 1):
+        result *= number
 
-    Examples:
-        factorial(5) -> 120   (5 * 4 * 3 * 2 * 1)
-        factorial(0) -> 1
-        factorial(-2) -> raises ValueError
-    """
-    raise NotImplementedError("factorial() is broken - fix me!")
+    return result
 
 
 # ---------------------------------------------------------------------------
