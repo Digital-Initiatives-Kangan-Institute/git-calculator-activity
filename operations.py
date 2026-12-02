@@ -83,15 +83,8 @@ def divide(a, b):
 # 5. SQUARED
 # ---------------------------------------------------------------------------
 def square(x):
-    """
-    Return x squared (x multiplied by itself).
+    return x * x
 
-    Examples:
-        square(4)  -> 16
-        square(-3) -> 9
-        square(0)  -> 0
-    """
-    raise NotImplementedError("square() is broken - fix me!")
 
 
 # ---------------------------------------------------------------------------
