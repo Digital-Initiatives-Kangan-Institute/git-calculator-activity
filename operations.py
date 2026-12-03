@@ -64,6 +64,9 @@ def multiply(a, b):
 # 4. DIVISION
 # ---------------------------------------------------------------------------
 def divide(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
     """
     Return a divided by b.
 
@@ -75,7 +78,6 @@ def divide(a, b):
         divide(7, 2)  -> 3.5
         divide(5, 0)  -> raises ValueError
     """
-    raise NotImplementedError("divide() is broken - fix me!")
 
 
 # ---------------------------------------------------------------------------
