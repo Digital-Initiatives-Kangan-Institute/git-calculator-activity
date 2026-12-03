@@ -50,6 +50,7 @@ def subtract(a, b):
 # 3. MULTIPLICATION
 # ---------------------------------------------------------------------------
 def multiply(a, b):
+    return a * b
     """
     Return a multiplied by b.
 
@@ -58,9 +59,7 @@ def multiply(a, b):
         multiply(-2, 5)  -> -10
         multiply(7, 0)   -> 0
     """
-    raise NotImplementedError("multiply() is broken - fix me!")
-
-
+   
 # ---------------------------------------------------------------------------
 # 4. DIVISION
 # ---------------------------------------------------------------------------
