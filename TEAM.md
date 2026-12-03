@@ -15,3 +15,4 @@ MERGE CONFLICT. That's the point! See README.md, Part 5.
 |------|-----------------|-------------------|
 | Robert | KanganRob | Multiplication & Division |
 | bb-bki | bb-bki | Add & Subtract |
+| Matias | Matias543234  | square, power, factorial, random_number |
