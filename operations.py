@@ -129,8 +129,14 @@ def factorial(n):
         factorial(0) -> 1
         factorial(-2) -> raises ValueError
     """
-    raise NotImplementedError("factorial() is broken - fix me!")
-
+    # raise NotImplementedError("factorial() is broken - fix me!")
+    if n < 0:
+        raise ValueError("Factorial of a negative number is undefined")
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+        return result
+    
 
 # ---------------------------------------------------------------------------
 # 8. RANDOM
@@ -145,7 +151,8 @@ def random_number(low, high):
         random_number(1, 6)   -> any of 1, 2, 3, 4, 5, 6  (like a dice roll)
         random_number(5, 5)   -> 5
     """
-    raise NotImplementedError("random_number() is broken - fix me!")
+    # raise NotImplementedError("random_number() is broken - fix me!")
+    return random.randint(low, high)
 
 
 # ===========================================================================
