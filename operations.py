@@ -129,8 +129,14 @@ def factorial(n):
         factorial(0) -> 1
         factorial(-2) -> raises ValueError
     """
-    raise NotImplementedError("factorial() is broken - fix me!")
-
+    # raise NotImplementedError("factorial() is broken - fix me!")
+    if n < 0:
+        raise ValueError("Factorial of a negative number is undefined")
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+        return result
+    
 
 # ---------------------------------------------------------------------------
 # 8. RANDOM
