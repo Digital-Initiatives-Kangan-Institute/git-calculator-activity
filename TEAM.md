@@ -13,3 +13,4 @@ MERGE CONFLICT. That's the point! See README.md, Part 5.
 
 | Name | GitHub username | Functions I fixed |
 |------|-----------------|-------------------|
+| Matias | Matias543234  | square, power, factorial, random_number |
