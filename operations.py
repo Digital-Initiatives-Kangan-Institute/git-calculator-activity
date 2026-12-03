@@ -112,16 +112,9 @@ def factorial(n):
 # 8. RANDOM
 # ---------------------------------------------------------------------------
 def random_number(low, high):
-    """
-    Return a random WHOLE number between low and high (both included).
 
-    Hint: the random module is already imported at the top of this file.
-
-    Examples:
-        random_number(1, 6)   -> any of 1, 2, 3, 4, 5, 6  (like a dice roll)
-        random_number(5, 5)   -> 5
-    """
-    raise NotImplementedError("random_number() is broken - fix me!")
+    n = random.randint(low, high)
+    return n
 
 
 # ===========================================================================
